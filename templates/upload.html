@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Upload & Encrypt – ChestX Secure{% endblock %}
+
+{% block content %}
+<div class="page-hero d-flex justify-content-between align-items-center bg-26807 reveal anim-fade-in" style="--anim-delay:0s">
+    <div>
+        <h2 class="page-title mb-0">Upload & Encrypt Chest X-ray</h2>
+        <div class="page-lead">
+            Send a Chest X‑ray image to the system and protect it with a 10‑digit access code.
+        </div>
+    </div>
+    <div class="d-none d-md-block text-muted small">
+        <strong>Tip:</strong> Use anonymised studies when testing the workflow.
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="card border-0 shadow-sm reveal anim-zoom-in" style="--anim-delay:0.12s">
+            <div class="card-body p-3 p-md-4 content-card anim-fade-in" style="--anim-delay:0.20s">
+                <h2 class="fw-semibold mb-2">Upload &amp; protect a Chest X‑ray</h2>
+                <p class="text-muted mb-4">
+                    Choose a Chest X‑ray image and enter a 10‑digit code. The system locks the image
+                    with modern encryption and keeps only the protected version on the server. The same
+                    code will be needed later to view AI findings.
+                </p>
+
+                {% if message %}
+                <div class="alert alert-success py-2">
+                    {{ message }}
+                </div>
+                {% endif %}
+
+                <form method="post" enctype="multipart/form-data" class="form-layout">
+                    <div class="mb-3">
+                        <label for="xrayImage" class="form-label fw-semibold">
+                            Chest X‑ray image <span class="text-danger">*</span>
+                        </label>
+                        <input class="form-control" type="file" id="xrayImage" name="xray_image"
+                               accept=".png,.jpg,.jpeg" required>
+                        <div class="form-text">
+                            Supported formats: JPG, JPEG, PNG. Please remove patient identifiers before upload.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="secretKey" class="form-label fw-semibold">
+                            10‑digit access code <span class="text-danger">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            id="secretKey"
+                            name="secret_key"
+                            pattern="\d{10}"
+                            maxlength="10"
+                            placeholder="e.g. 1234567890"
+                            required
+                        >
+                        <div class="form-text">
+                            This code is used to lock the study. Share it only with authorised staff and
+                            keep it available for later review of the results.
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <small class="text-muted">
+                            ChestX Secure is designed to support safe handling of Chest X‑ray studies in clinical workflows.
+                        </small>
+                        <button type="submit" class="btn btn-primary">
+                            Encrypt &amp; upload
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div class="col-lg-5">
+        <section class="card border-0 shadow-sm h-100 reveal anim-fade-in" style="--anim-delay:0.28s">
+            <div class="card-body p-3 content-card">
+                <h5 class="fw-semibold mb-3 text-primary">What happens after upload?</h5>
+                <ul class="list-unstyled small mb-4">
+                    <li class="d-flex mb-2">
+                        <span class="step-badge me-2">1</span>
+                        <div>
+                            The selected Chest X‑ray image is received by the platform.
+                        </div>
+                    </li>
+                    <li class="d-flex mb-2">
+                        <span class="step-badge me-2">2</span>
+                        <div>
+                            Your 10‑digit access code is converted into a strong encryption key
+                            using a secure key‑derivation process.
+                        </div>
+                    </li>
+                    <li class="d-flex mb-2">
+                        <span class="step-badge me-2">3</span>
+                        <div>
+                            The image is encrypted with a modern standard (AES‑128), so it cannot be
+                            read without the correct code.
+                        </div>
+                    </li>
+                    <li class="d-flex mb-2">
+                        <span class="step-badge me-2">4</span>
+                        <div>
+                            Only the encrypted version is stored on the server. The plain, readable image
+                            is not kept in storage.
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="info-box small">
+                    Encryption ensures that Chest X‑ray studies remain protected even when they are sent
+                    to the AI engine. Only authorised users with the correct access code can unlock and
+                    review the images and results.
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

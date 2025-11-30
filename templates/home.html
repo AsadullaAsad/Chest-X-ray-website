@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Home – ChestX Secure{% endblock %}
+
+{% block content %}
+<div class="row g-4 align-items-center">
+    <div class="col-lg-7">
+        <section class="hero-section card border-0 shadow-sm reveal anim-fade-in bg-26807" style="--anim-delay:0s">
+            <div class="card-body p-4 p-md-5">
+                <span class="badge bg-soft-primary text-primary mb-3 anim-fade-in" style="--anim-delay:0.08s">
+                    Secure Chest X-ray AI for Healthcare
+                </span>
+
+                <h1 class="fw-semibold mb-3 anim-fade-in" style="--anim-delay:0.16s">
+                    ChestX Secure – Chest X‑ray Disease Detection for Modern Clinics
+                </h1>
+
+                <p class="text-muted mb-4 anim-fade-in" style="--anim-delay:0.28s">
+                    ChestX Secure helps healthcare teams upload Chest X‑ray studies, protect them with
+                    encryption and access AI‑generated findings through a simple web interface. The platform
+                    is designed to support clinical decisions while keeping patient data safe.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mb-3 anim-fade-in" style="--anim-delay:0.42s">
+                    <a href="{{ url_for('upload_page') }}" class="btn btn-primary btn-lg" role="button">
+                        Upload &amp; Encrypt Study
+                    </a>
+                    <a href="{{ url_for('predict_page') }}" class="btn btn-outline-primary btn-lg" role="button">
+                        View AI Results
+                    </a>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2 small text-muted">
+                    <span class="badge bg-light border text-primary">Encrypted storage</span>
+                    <span class="badge bg-light border text-primary">Access key control</span>
+                    <span class="badge bg-light border text-primary">AI‑assisted findings</span>
+                    <span class="badge bg-light border text-primary">Chest X‑ray workflow</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="col-lg-5">
+        <section class="card border-0 shadow-sm h-100 reveal anim-fade-in how-it-works-wide" style="--anim-delay:0.34s">
+            <div class="card-body p-4 p-md-4">
+                <h5 class="fw-semibold mb-3 text-primary">How it works</h5>
+
+                <div class="how-it-works-layout">
+                    <div class="how-it-works-image mb-3 mb-md-0">
+                        <div class="xray-image-frame anim-zoom-in" style="--anim-delay:0.42s">
+                            <img src="{{ url_for('static', filename='img/Xray.jpg') }}"
+                                 class="img-fluid rounded-3 anim-float"
+                                 style="--anim-delay:0.6s"
+                                 alt="Chest X-ray preview">
+                        </div>
+                    </div>
+
+                    <div class="how-it-works-steps">
+                        <ol class="list-steps ps-3" id="how-steps">
+                            <li>
+                                <strong>Upload the study:</strong>
+                                A technologist or clinician selects a Chest X‑ray image from a local device
+                                and sends it securely to the platform.
+                            </li>
+                            <li>
+                                <strong>Set an access code:</strong>
+                                The user defines a 10‑digit code. This code is required whenever someone
+                                wants to open and analyse the study.
+                            </li>
+                            <li>
+                                <strong>Secure storage:</strong>
+                                The system encrypts the image using the access code and stores only the
+                                protected version on the server, not the plain image.
+                            </li>
+                            <li>
+                                <strong>AI analysis:</strong>
+                                When results are requested, the platform unlocks the image internally,
+                                prepares it for the model and generates probability scores for common
+                                chest findings. The results are shown on the results page for review.
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+// small client-side stagger to reveal the ordered steps
+document.addEventListener('DOMContentLoaded', function () {
+    // reveal small card sections (they already have anim classes, this nudges repaint)
+    document.querySelectorAll('.reveal, .anim-fade-in, .anim-zoom-in').forEach(function (el) {
+        // force layout so animation timing works reliably across browsers
+        void el.offsetWidth;
+        el.classList.add('anim-start');
+    });
+
+    // stagger steps list
+    const steps = document.querySelectorAll('#how-steps li');
+    steps.forEach(function (li, idx) {
+        setTimeout(function () { li.classList.add('visible'); }, 150 + idx * 110);
+    });
+});
+</script>
+{% endblock %}

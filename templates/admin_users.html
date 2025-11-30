@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}User Management – ChestX Secure{% endblock %}
+
+{% block content %}
+<section class="inner-page">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h2 class="mb-0">User management</h2>
+                <p class="text-muted small mb-0">
+                    View all registered accounts and remove access when needed.
+                </p>
+            </div>
+            <span class="badge bg-soft-primary text-primary">
+                Admin panel
+            </span>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                {% if users %}
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Email</th>
+                                <th scope="col">Role</th>
+                                <th scope="col" class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td>{{ user.id }}</td>
+                                <td>{{ user.name or "-" }}</td>
+                                <td>{{ user.email }}</td>
+                                <td>
+                                    {% if user.role == 'admin' %}
+                                        <span class="badge bg-secondary">Admin</span>
+                                    {% else %}
+                                        <span class="badge bg-light text-muted border">User</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    {% if user.role != 'admin' %}
+                                    <form method="post"
+                                          action="{{ url_for('admin_delete_user', user_id=user.id) }}"
+                                          onsubmit="return confirm('Remove this user account? This cannot be undone.');"
+                                          class="d-inline">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">
+                                            Delete
+                                        </button>
+                                    </form>
+                                    {% else %}
+                                    <span class="text-muted small">Protected</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted mb-0">No users found.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

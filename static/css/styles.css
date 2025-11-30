@@ -1,0 +1,394 @@
+:root {
+    --primary: #0284c7;        /* sky blue */
+    --bg-image: url('https://raw.githubusercontent.com/ugurilgin/BrainSoup-Brain-Tumor-Detection/master/static/assets/img/hero-bg.jpg');
+    --primary-soft: #e0f2ff;   /* very light sky blue */
+    --primary-soft2: #f5fbff;  /* page background */
+    --text-main: #1f2933;      /* dark gray-blue */
+    --muted: #6b7280;
+}
+
+/* Global */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    /* layered background: image + soft radial gradient on top */
+    background-image: linear-gradient(rgba(6,21,34,0.45), rgba(6,21,34,0.55)), var(--bg-image);
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+}
+
+.page-wrapper {
+    min-height: calc(100vh - 120px);
+}
+
+/* Header & Navbar */
+
+.site-header {
+    background-color: rgba(255,255,255,0.7);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 4px 20px rgba(2,8,23,0.06);
+}
+
+.navbar-brand {
+    padding-top: 0.35rem;
+    padding-bottom: 0.35rem;
+}
+
+.brand-logo-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 20%, #e0f2fe, #0284c7);
+    box-shadow: 0 0 0 2px #e0f2fe;
+}
+
+/* doctor avatar used on auth pages */
+.brand-logo-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    object-fit: cover;
+    display: inline-block;
+    border: 2px solid rgba(255,255,255,0.88);
+    box-shadow: 0 6px 18px rgba(2,8,23,0.12);
+}
+
+/* Site container - creates a subtle frosted content zone */
+.page-wrapper .container {
+    /* Increase page width for more room on desktop */
+    max-width: 1360px;
+}
+
+.card {
+    background-color: rgba(255,255,255,0.92);
+    border-radius: 1rem;
+    box-shadow: 0 6px 28px rgba(2,6,23,0.12);
+    border: 1px solid rgba(148,163,184,0.12);
+    backdrop-filter: blur(6px);
+}
+
+.brand-title {
+    font-size: 0.95rem;
+}
+
+.brand-subtitle {
+    font-size: 0.7rem;
+}
+
+.main-nav .nav-link {
+    font-weight: 500;
+    color: var(--muted);
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+}
+
+.main-nav .nav-link:hover {
+    color: var(--primary);
+}
+
+.main-nav .nav-link.active {
+    color: var(--primary);
+    position: relative;
+}
+
+.main-nav .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--primary);
+}
+
+/* Buttons & badges */
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: #0369a1;
+    border-color: #0369a1;
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary);
+    background-color: transparent;
+}
+
+.btn-outline-primary:hover {
+    color: #ffffff;
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.bg-soft-primary {
+    background-color: var(--primary-soft);
+}
+
+/* Cards & layout */
+
+.card { border-radius: 1rem; }
+
+/* Page hero used across upload / predict pages */
+.page-hero {
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.9rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(148,163,184,0.08);
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.88));
+    box-shadow: 0 6px 22px rgba(2,6,23,0.06);
+}
+
+.auth-illustration .welcome-banner {
+    background: rgba(255,255,255,0.92);
+    border-radius: 18px;
+    padding: 0.9rem 1.1rem;
+    box-shadow: 0 8px 30px rgba(2,6,23,0.08);
+    border: 1px solid rgba(148,163,184,0.08);
+    backdrop-filter: blur(6px);
+}
+
+
+/* Page-specific clinic background (image id 26807) */
+.bg-26807 {
+    /* Xray image removed — fall back to subtle gradient for hero areas */
+    background: linear-gradient(135deg, rgba(224,242,255,0.95), rgba(255,255,255,0.95));
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    color: #0b3a55; /* darker contrast for this blue background */
+}
+
+/* if background is present, nudge inner content to a faint overlay to improve readability */
+.bg-26807 .content-card, .bg-26807 .card-body {
+    background: rgba(255,255,255,0.86);
+}
+.page-hero .page-title { font-size: 1.45rem; margin-bottom: 0.25rem; }
+.page-hero .page-lead { color: rgba(36,57,78,0.7); font-size: 0.95rem; }
+
+.content-card { padding: 1.25rem; }
+
+.hero-section {
+    border-left: 4px solid var(--primary);
+}
+
+/* AUTH / inner card style */
+.inner-page.auth-page { padding: 3.5rem 0; }
+.inner-card.auth-card {
+    width: 420px;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+.inner-title { font-size: 1.45rem; }
+
+/* Slightly darker text colors for better contrast over background image */
+.text-muted { color: rgba(47,58,71,0.72) !important; }
+
+/* Footer and small UI polish */
+.site-footer { background-color: rgba(255,255,255,0.8); backdrop-filter: blur(4px); }
+
+/* subtle full-page overlay for pages with big hero content */
+.bg-soft-layer { position: absolute; inset: 0; pointer-events:none; background: linear-gradient(to bottom right, rgba(255,255,255,0.03), rgba(0,0,0,0.05)); }
+
+.how-it-works-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Wide, horizontally-stretched "How it works" card style */
+.how-it-works-wide {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    /* make this panel much wider so the steps can breathe */
+    max-width: 1100px; /* base width on medium screens */
+    margin-left: auto; /* push to the right side */
+    transform: translateX(64px); /* larger nudge to the right */
+    border-radius: 1rem;
+    overflow: visible;
+}
+
+.how-it-works-body { gap: 2rem; }
+.how-image { flex-shrink: 0; min-width: 220px; max-width: 280px; }
+.how-img { width: 100%; height: auto; display:block; }
+.how-steps { flex: 1; }
+.steps-list { margin: 0; padding-left: 0.6rem; }
+
+@media (min-width: 1400px) {
+    .how-it-works-wide { max-width: 1280px; transform: translateX(140px); }
+    .how-image { min-width: 320px; max-width: 420px; }
+    .how-it-works-body { gap: 2.5rem; }
+}
+
+.how-it-works-image { flex: 1.1; }
+.how-it-works-steps { flex: 1.4; }
+
+@media (min-width: 768px) {
+    .how-it-works-layout {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+}
+
+/* Image frame */
+
+.xray-image-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.4);
+    background: radial-gradient(circle at top, #eff6ff, #ffffff);
+}
+
+.xray-image-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.xray-overlay-tag {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #e5e7eb;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+}
+
+/* Steps & info */
+
+.list-steps li {
+    margin-bottom: 0.6rem;
+    color: var(--muted);
+}
+
+.list-steps strong {
+    color: var(--text-main);
+}
+
+.step-badge {
+    min-width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background-color: var(--primary-soft);
+    color: var(--primary);
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+/* Forms */
+
+.form-label {
+    font-size: 0.9rem;
+}
+
+.form-control {
+    border-radius: 0.65rem;
+    border-color: rgba(148, 163, 184, 0.7);
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.15rem rgba(56, 189, 248, 0.2);
+}
+
+.form-text {
+    font-size: 0.78rem;
+}
+
+/* Info box */
+
+.info-box {
+    background-color: var(--primary-soft);
+    border-radius: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: var(--muted);
+}
+
+/* Results table */
+
+.results-table {
+    background-color: #ffffff;
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.results-table thead {
+    background-color: var(--primary-soft);
+}
+
+.results-table th {
+    border-bottom-color: rgba(148, 163, 184, 0.3);
+}
+
+/* Footer */
+
+.site-footer {
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+/* --- Animations (home page) --- */
+
+/* utility: make element invisible until animation runs */
+.reveal { opacity: 0; transform: translateY(8px); }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes floatSubtle {
+    0% { transform: translateY(0) rotate(-0.25deg); }
+    50% { transform: translateY(-6px) rotate(0.25deg); }
+    100% { transform: translateY(0) rotate(-0.25deg); }
+}
+
+/* animation helpers */
+.anim-fade-in { animation: fadeInUp 700ms cubic-bezier(.22,.9,.36,1) var(--anim-delay, 0s) both; }
+.anim-zoom-in { animation: zoomIn 900ms cubic-bezier(.2,.85,.32,1) var(--anim-delay, 0s) both; }
+.anim-float { animation: floatSubtle 6s ease-in-out var(--anim-delay, 0s) infinite; }
+
+/* enhance primary buttons with micro animation on hover */
+.btn-primary { transition: transform 160ms ease, box-shadow 160ms ease; will-change: transform; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:focus, .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(2,132,199,0.12); }
+
+/* image overlay subtle pop */
+.xray-image-frame .img-fluid { transition: transform 420ms cubic-bezier(.2,.85,.32,1); }
+.xray-image-frame:hover .img-fluid { transform: scale(1.03); }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .anim-fade-in, .anim-zoom-in, .anim-float, .list-steps li.visible, .reveal {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
+
+/* small stagger for list steps */
+.list-steps li { opacity: 0; transform: translateX(-6px); transition: none; }
+.list-steps li.visible { opacity: 1; transform: translateX(0); transition: opacity 420ms ease, transform 420ms ease; }

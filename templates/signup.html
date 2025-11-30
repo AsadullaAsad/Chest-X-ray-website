@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Sign up – ChestX Secure{% endblock %}
+
+{% block content %}
+<section class="inner-page auth-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+                <div class="auth-split">
+
+                    <!-- Left side illustration / info -->
+                    <div class="auth-illustration d-none d-md-block anim-zoom-in"
+                         style="--anim-delay:0.08s;"
+                         aria-hidden="true">
+                        <div class="overlay">
+                            <div class="welcome-banner mb-3 welcome-banner--large">
+                                <h3 class="mb-0">Join ChestX Secure</h3>
+                                <p class="mb-2">Create an account to upload encrypted Chest X‑ray studies and review AI‑assisted findings in one place.</p>
+                                <p class="small text-muted mb-0">Designed for clinics, radiology teams and secure imaging workflows.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right side: form -->
+                    <div class="auth-right reveal anim-fade-in" style="--anim-delay:0.12s">
+                        <div class="card inner-card auth-card mx-auto anim-fade-in" style="--anim-delay:0.20s">
+                            <div class="card-body">
+
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <img src="{{ url_for('static', filename='img/doctor.png') }}"
+                                         alt="Doctor logo"
+                                         class="brand-logo-img anim-zoom-in"
+                                         style="--anim-delay:0.26s">
+                                    <div>
+                                        <h2 class="inner-title mb-0">Create an account</h2>
+                                        <div class="small text-muted">
+                                            Register to access ChestX Secure
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="text-muted small mb-4">
+                                    Use your clinic email and a strong password. You’ll use these
+                                    credentials to sign in and manage encrypted Chest X‑ray studies.
+                                </p>
+
+                                <!-- Error box (backend + JS) -->
+                                <div id="passwordError"
+                                     class="alert alert-danger py-2 mb-3 {% if not error %}d-none{% endif %}"
+                                     style="font-size: 0.85rem;">
+                                    {{ error or "Passwords do not match. Please try again." }}
+                                </div>
+
+                                <form id="signupForm" method="post">
+                                    <div class="mb-3">
+                                        <label for="signupName" class="form-label fw-semibold">Full name</label>
+                                        <input type="text"
+                                               class="form-control"
+                                               id="signupName"
+                                               name="name"
+                                               placeholder="Dr. John Doe"
+                                               required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="signupEmail" class="form-label fw-semibold">Email</label>
+                                        <input type="email"
+                                               class="form-control"
+                                               id="signupEmail"
+                                               name="email"
+                                               placeholder="name@clinic.org"
+                                               required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="signupPassword" class="form-label fw-semibold">Password</label>
+                                        <input type="password"
+                                               class="form-control"
+                                               id="signupPassword"
+                                               name="password"
+                                               required>
+                                        <div class="form-text">
+                                            Use at least 8 characters. Avoid simple or shared passwords.
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="signupConfirm" class="form-label fw-semibold">
+                                            Confirm password
+                                        </label>
+                                        <input type="password"
+                                               class="form-control"
+                                               id="signupConfirm"
+                                               name="confirm_password"
+                                               required>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                                        Sign up
+                                    </button>
+
+                                    <p class="small text-center text-muted mb-0">
+                                        Already registered?
+                                        <a href="{{ url_for('signin') }}" class="text-primary text-decoration-none">
+                                            Sign in
+                                        </a>
+                                    </p>
+                                </form>
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /auth-right -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Client-side password match check (no full page refresh) -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("signupForm");
+    const passwordInput = document.getElementById("signupPassword");
+    const confirmInput = document.getElementById("signupConfirm");
+    const errorBox = document.getElementById("passwordError");
+
+    form.addEventListener("submit", function (event) {
+        // client-side check: disallow common public email providers
+        const blocked = ['gmail.com','yahoo.com','hotmail.com','outlook.com','aol.com','icloud.com','protonmail.com','yandex.com','mail.com','gmx.com'];
+        const rawEmail = (document.getElementById('signupEmail').value || '').trim().toLowerCase();
+        let domain = '';
+        if (rawEmail.includes('@')) domain = rawEmail.split('@')[1];
+
+        if (!domain || blocked.includes(domain)) {
+            event.preventDefault();
+            errorBox.classList.remove('d-none');
+            errorBox.textContent = "Please register using your clinic or organization email address (public email providers like Gmail/Yahoo are not accepted).";
+            errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+        }
+
+        const pass = passwordInput.value;
+        const confirm = confirmInput.value;
+
+        if (pass !== confirm) {
+            event.preventDefault();  // Stop form submission (no refresh)
+            errorBox.classList.remove("d-none");
+            errorBox.textContent = "Passwords do not match. Please re‑enter them.";
+            errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+    });
+});
+</script>
+{% endblock %}

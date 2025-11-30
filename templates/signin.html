@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}Sign in – ChestX Secure{% endblock %}
+
+{% block content %}
+<section class="inner-page auth-page">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8">
+                <div class="auth-split">
+                    <div class="auth-illustration d-none d-md-block anim-zoom-in" style="--anim-delay:0.08s; " aria-hidden="true">
+                        <div class="overlay">
+                            <div class="welcome-banner mb-3">
+                            <h3 class="mb-1">Welcome back</h3>
+                                <p class="small mb-0">
+                                                 Sign in to access encrypted studies, review AI results, and manage datasets.
+                                                </p>
+                                            </div>
+
+
+                        </div>
+                    </div>
+
+                    <div class="auth-right reveal anim-fade-in" style="--anim-delay:0.12s">
+                        <div class="card inner-card auth-card mx-auto anim-fade-in" style="--anim-delay:0.20s">
+                            <div class="card-body">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <img src="{{ url_for('static', filename='img/doctor.png') }}" alt="Doctor logo" class="brand-logo-img anim-zoom-in" style="--anim-delay:0.26s">
+                    <div>
+                        <h2 class="inner-title mb-0">Sign in</h2>
+                        <div class="small text-muted">Access the ChestX Secure workspace</div>
+                    </div>
+                </div>
+                <p class="text-muted small mb-4">
+                    Access the ChestX Secure workspace to manage studies and review AI results.
+                </p>
+
+                <!-- Sign-in error alert (shown when server sets `error`) -->
+                <div id="signinError" class="alert alert-danger py-2 mb-3 {% if not error %}d-none{% endif %}" style="font-size:0.9rem;">
+                    {{ error }}
+                </div>
+
+                <form id="signinForm" method="post">
+                    <div class="mb-3">
+                        <label for="signinEmail" class="form-label fw-semibold">Email</label>
+                        <input type="email" class="form-control" id="signinEmail" name="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="signinPassword" class="form-label fw-semibold">Password</label>
+                        <input type="password" class="form-control" id="signinPassword" name="password" required>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="form-check small">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">
+                                Remember me
+                            </label>
+                        </div>
+                        <a href="#" class="small text-decoration-none text-primary">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                        Sign in
+                    </button>
+
+                    <p class="small text-center text-muted mb-0">
+                        Don’t have an account?
+                        <a href="{{ url_for('signup') }}" class="text-primary text-decoration-none">
+                            Sign up instead
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Handle sign-in via AJAX to show errors without a full page refresh
+        document.addEventListener('DOMContentLoaded', function () {
+            const err = document.getElementById('signinError');
+            const email = document.getElementById('signinEmail');
+            const pass = document.getElementById('signinPassword');
+            const form = document.getElementById('signinForm');
+
+            if (!err || !email || !pass || !form) return;
+
+            const clearErr = () => {
+                if (!err.classList.contains('d-none')) err.classList.add('d-none');
+            };
+
+            email.addEventListener('input', clearErr);
+            pass.addEventListener('input', clearErr);
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // collect form data
+                const fd = new FormData(form);
+
+                // show spinner state on button
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn ? submitBtn.innerHTML : '';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = 'Signing in…';
+                }
+
+                fetch(form.action || window.location.pathname, {
+                    method: 'POST',
+                    body: fd,
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    credentials: 'same-origin'
+                })
+                .then(async (res) => {
+                    // parse JSON even on non-2xx so we get server error details
+                    const data = await res.json().catch(() => ({}));
+                    if (data && data.success) {
+                        // redirect client-side
+                        window.location.href = data.redirect || '/';
+                        return;
+                    }
+
+                    // show error inline
+                    const msg = (data && data.error) ? data.error : 'Sign in failed. Please check your details.';
+                    err.textContent = msg;
+                    err.classList.remove('d-none');
+                })
+                .catch(() => {
+                    err.textContent = 'Network error — please try again.';
+                    err.classList.remove('d-none');
+                })
+                .finally(() => {
+                    if (submitBtn) {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                    }
+                });
+            });
+        });
+    </script>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
